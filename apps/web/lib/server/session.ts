@@ -7,6 +7,7 @@ const MAX_AGE = 60 * 60 * 24 * 180;
 
 export type Session = {
     email: string;
+    name?: string;
     refreshToken: string;
     scopes?: string[];
 };

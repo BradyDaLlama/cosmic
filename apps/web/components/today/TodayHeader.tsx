@@ -12,10 +12,9 @@ import { useDayEvents, useNow } from '@/lib/calendar/useDayEvents';
 import { addDays } from '@/lib/dates';
 import { useHabits } from '@/lib/habits/store';
 import { UPCOMING_DAYS, useDueTasks, useToday } from '@/lib/tasks';
+import { useProfileName } from '@/lib/useProfileName';
 import { weatherSentence } from '@/lib/weather/model';
 import { useWeather } from '@/lib/weather/useWeather';
-
-const NAME = 'Brady';
 
 const WEATHER_PENDING = new Set(['idle', 'loading', 'locating']);
 
@@ -34,13 +33,14 @@ export function TodayHeader() {
     const { data: weather, status: weatherStatus } = useWeather();
     const due = useDueTasks(today ? addDays(today, UPCOMING_DAYS) : null);
     const habits = useHabits();
+    const name = useProfileName();
 
     const facts = useMemo(() => {
         const tasks = due.data ?? (due.status === 'loading' ? undefined : []);
         const weatherSettled = weather || !WEATHER_PENDING.has(weatherStatus);
         if (!now || !today || !events || !tasks || !habits.loaded || !weatherSettled) return null;
         return briefingFacts({
-            name: NAME,
+            name,
             now,
             today,
             events,
@@ -49,13 +49,13 @@ export function TodayHeader() {
             checkins: habits.checkins,
             weather,
         });
-    }, [now, today, events, due.data, due.status, habits, weather, weatherStatus]);
+    }, [name, now, today, events, due.data, due.status, habits, weather, weatherStatus]);
     const ai = useAiBriefing(facts, now);
 
     const date = now
         ? new Date(now).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
         : ' ';
-    const hello = now ? `${greeting(now)}, ${NAME}` : `Hello, ${NAME}`;
+    const hello = `${now ? greeting(now) : 'Hello'}${name ? `, ${name}` : ''}`;
 
     let summary = 'Getting your day ready…';
     if (now && events) summary = briefing(events, now);

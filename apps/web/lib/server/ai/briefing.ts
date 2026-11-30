@@ -6,12 +6,12 @@ const MAX_TEXT = 200;
 const MAX_BRIEFING_CHARS = 400;
 
 const system = (
-    name: string,
-) => `You are Cosmic, ${name}'s cheerful companion. Write the short briefing shown in a speech bubble on their Today screen.
+    name?: string,
+) => `You are Cosmic, ${name ? `${name}'s` : 'a'} cheerful companion. Write the short briefing shown in a speech bubble on their Today screen.
 
 Rules:
 - 1 or 2 friendly, complete sentences, at most 30 words. Plain text, no emoji.
-- Talk to ${name} as "you". Never state the date or the current time.
+- Talk to ${name ?? 'them'} as "you". Never state the date or the current time.
 - Mention only the 2 or 3 facts that matter most: what's on now or next, overdue or due tasks, then weather. Leave the rest out.
 - Use only the facts given. Never add events, plans or activities that aren't listed.
 - Habits are not tasks.
@@ -43,7 +43,7 @@ export function parseFacts(raw: unknown): BriefingFacts {
     const body = (raw ?? {}) as Record<string, unknown>;
     const status = (v: unknown) => (v === 'now' || v === 'all day' ? v : 'later');
     return {
-        name: text(body.name, 'name', 60),
+        name: optional(body.name, 'name'),
         now: text(body.now, 'now', 80),
         events: list(body.events, 'events', (e) => ({
             title: text(e.title, 'event title'),

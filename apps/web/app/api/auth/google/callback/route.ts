@@ -25,10 +25,10 @@ export async function GET(request: NextRequest) {
     if (!code || !state || !expected || !sameString(state, expected)) return back('failed');
 
     try {
-        const { email, refreshToken, scopes } = await exchangeCode(code, origin);
+        const { email, name, refreshToken, scopes } = await exchangeCode(code, origin);
         if (!isAllowed(email)) return back('not_allowed');
-        if (app) return back('ok', createHandoff({ email, refreshToken, scopes }));
-        await setSession({ email, refreshToken, scopes });
+        if (app) return back('ok', createHandoff({ email, name, refreshToken, scopes }));
+        await setSession({ email, name, refreshToken, scopes });
         return back('ok');
     } catch (err) {
         console.error('[auth] sign-in failed', err);
