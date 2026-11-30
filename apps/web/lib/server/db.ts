@@ -135,6 +135,23 @@ export type NoteDoc = {
     updatedAt: string;
 };
 
+export type CounterDoc = {
+    _id: string;
+    email: string;
+    name: string;
+    icon: string;
+    color: string;
+    unit?: string;
+    goal?: number;
+    step: number;
+    resets: 'daily' | 'never';
+    value: number;
+    valueOn?: string;
+    order: number;
+    createdAt: string;
+    updatedAt: string;
+};
+
 export const collections = {
     routines: async () => (await getDb()).collection<RoutineDoc>('routines'),
     routineRuns: async () => (await getDb()).collection<RoutineRunDoc>('routine_runs'),
@@ -143,6 +160,7 @@ export const collections = {
     goals: async () => (await getDb()).collection<GoalDoc>('goals'),
     goalEntries: async () => (await getDb()).collection<GoalEntryDoc>('goal_entries'),
     notes: async () => (await getDb()).collection<NoteDoc>('notes'),
+    counters: async () => (await getDb()).collection<CounterDoc>('counters'),
 };
 
 async function ensureIndexes(db: Db): Promise<void> {
@@ -154,5 +172,6 @@ async function ensureIndexes(db: Db): Promise<void> {
         db.collection('routines').createIndex({ email: 1, order: 1 }),
         db.collection('routine_runs').createIndex({ email: 1, date: 1 }),
         db.collection('notes').createIndex({ email: 1, order: 1 }),
+        db.collection('counters').createIndex({ email: 1, order: 1 }),
     ]);
 }

@@ -1,3 +1,4 @@
+import { CountersSection } from '@/components/counters/CountersSection';
 import { GoalsSection } from '@/components/goals/GoalsSection';
 import { HabitsSection } from '@/components/habits/HabitsSection';
 import { NotesSection } from '@/components/notes/NotesSection';
@@ -20,6 +21,8 @@ export default function TodayPage() {
             <RoutinesSection />
 
             <HabitsSection />
+
+            <CountersSection />
 
             <GoalsSection />
         </main>
