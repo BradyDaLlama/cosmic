@@ -153,7 +153,6 @@ export function setValue(counter: Counter, value: number) {
     saveValueSoon(counter);
 }
 
-/** Adds to today's count; a negative amount takes away. */
 export function addToCounter(counter: Counter, amount: number) {
     const latest = current(counter);
     setValue(latest, currentValue(latest, todayISO()) + amount);
@@ -171,8 +170,7 @@ export async function createCounter(input: CounterInput): Promise<Counter | unde
 }
 
 export function updateCounter(counter: Counter, input: Partial<CounterInput>) {
-    const patch: Partial<Counter> = { ...input };
-    setLocal(counter, patch);
+    setLocal(counter, input);
     return persist(counter, input);
 }
 

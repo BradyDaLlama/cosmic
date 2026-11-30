@@ -13,7 +13,6 @@ export type Counter = {
     icon: IconName;
     color: HabitColor;
     unit?: string;
-    /** When set, the counter shows progress toward it. */
     goal?: number;
     /** How much one tap of + or − changes the count. */
     step: number;
