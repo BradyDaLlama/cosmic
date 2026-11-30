@@ -12,7 +12,7 @@ export const CALENDAR_EVENTS_SCOPE = 'https://www.googleapis.com/auth/calendar.e
 export const CALENDAR_LIST_SCOPE = 'https://www.googleapis.com/auth/calendar.calendarlist.readonly';
 const CALENDAR_SCOPES = [CALENDAR_EVENTS_SCOPE, CALENDAR_LIST_SCOPE];
 
-const SCOPES = ['openid', 'email', TASKS_SCOPE, ...CALENDAR_SCOPES];
+const SCOPES = ['openid', 'email', 'profile', TASKS_SCOPE, ...CALENDAR_SCOPES];
 
 function credentials() {
     const id = process.env.GOOGLE_CLIENT_ID;
@@ -66,7 +66,7 @@ async function tokenRequest(body: Record<string, string>): Promise<TokenResponse
 export async function exchangeCode(
     code: string,
     origin: string,
-): Promise<{ email: string; refreshToken: string; scopes: string[] }> {
+): Promise<{ email: string; name?: string; refreshToken: string; scopes: string[] }> {
     const tokens = await tokenRequest({
         code,
         grant_type: 'authorization_code',
@@ -80,7 +80,8 @@ export async function exchangeCode(
     const claims = payload ? JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) : {};
     if (!claims.email || claims.email_verified === false) throw new TasksError('google', 'No verified email.');
     cacheAccessToken(tokens.refresh_token, tokens);
-    return { email: claims.email as string, refreshToken: tokens.refresh_token, scopes };
+    const name = ((claims.given_name ?? claims.name) as string | undefined)?.trim() || undefined;
+    return { email: claims.email as string, name, refreshToken: tokens.refresh_token, scopes };
 }
 
 const accessTokens = new Map<string, { token: string; expiresAt: number }>();

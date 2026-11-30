@@ -1,5 +1,5 @@
 export type BriefingFacts = {
-    name: string;
+    name?: string;
     now: string;
     events: { title: string; when: string; location?: string; status: 'now' | 'later' | 'all day' }[];
     free?: string;

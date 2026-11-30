@@ -18,7 +18,7 @@ const SETTLE_MS = 400;
 const GRACE_MS = 2500;
 
 type Inputs = {
-    name: string;
+    name: string | null;
     now: number;
     today: string;
     events: CalendarEvent[];
@@ -35,7 +35,7 @@ export function briefingFacts({ name, now, today, events, tasks, habits, checkin
     const due = dueGroups(tasks, today);
 
     return {
-        name,
+        name: name ?? undefined,
         now: new Date(now).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' }),
         events: [
             ...timed.map((e) => ({
